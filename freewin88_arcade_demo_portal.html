@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101525">
+<title>FREEWIN88 | Arcade Demo</title>
+<style>
+:root{--bg:#0d1220;--panel:#171f33;--gold:#f5c76b;--muted:#aab4ca;--line:#2b3855}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f6f7fb;font-family:Arial,sans-serif}
+header{background:linear-gradient(110deg,#192744,#111827 70%);border-bottom:1px solid var(--line);padding:17px max(18px,calc((100% - 1100px)/2));}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;letter-spacing:1.5px;color:var(--gold)}.tag{font-size:11px;color:#d6deef;margin-top:4px}
+.demo{background:#253b32;color:#a8f0c4;border:1px solid #35634b;border-radius:30px;padding:8px 12px;font-size:11px;font-weight:bold}
+main{max-width:1100px;margin:auto;padding:22px 16px 45px}
+.hero{padding:25px 22px;border-radius:18px;background:linear-gradient(120deg,#28395e,#442c50 75%,#6b4624);border:1px solid #5b6380}
+.hero h1{margin:0 0 8px;font-size:clamp(23px,5vw,34px)}.hero p{margin:0;color:#e0e6f3;line-height:1.5;font-size:14px}
+.notice{margin-top:14px;padding:11px 13px;border:1px solid #66552e;border-radius:10px;background:#292417;color:#f7dfa4;font-size:12px;line-height:1.5}
+.tools{display:flex;gap:10px;margin:22px 0 15px;flex-wrap:wrap}
+input{flex:1;min-width:180px;background:#151e31;border:1px solid var(--line);color:white;padding:12px 14px;border-radius:10px;font-size:14px}
+.filters{display:flex;gap:7px;flex-wrap:wrap}.filters button{border:1px solid var(--line);background:#151e31;color:#dbe3f4;border-radius:9px;padding:10px 12px;cursor:pointer}
+.filters button.active{background:#f0c46a;color:#251b0b;border-color:#f0c46a;font-weight:bold}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:23px 0 13px}.sectionhead h2{font-size:18px;margin:0}.count{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px}
+.card{background:linear-gradient(160deg,#1d2941,#151c2d);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
+.art{height:112px;display:grid;place-items:center;font-size:48px;background:radial-gradient(circle at 50% 25%,#53668c,#26344f 65%,#1b253b)}
+.cardbody{padding:12px}.card h3{font-size:14px;margin:0 0 5px}.provider{font-size:11px;color:#aebbd5;margin-bottom:11px}
+.play{width:100%;border:0;border-radius:8px;padding:10px;background:linear-gradient(#f8d88d,#e5ad4e);color:#241907;font-weight:800;cursor:pointer}
+footer{text-align:center;color:#8d9ab5;font-size:11px;padding:25px 10px}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:16px;z-index:5}.modal.show{display:grid}
+.box{width:min(100%,440px);background:#182238;border:1px solid #64718d;border-radius:17px;padding:19px;text-align:center}
+.box h2{color:var(--gold);margin:0 0 8px}.box p{color:#c5cde0;font-size:13px}
+.reels{display:flex;gap:8px;margin:18px 0;padding:10px;background:#0b1020;border:2px solid #c99d4b;border-radius:12px}
+.reel{flex:1;background:#f5f0df;color:#8b3428;border-radius:8px;padding:14px 2px;font-size:42px}
+.actions{display:flex;gap:9px}.actions button{flex:1;border:0;border-radius:9px;padding:12px;font-weight:bold;cursor:pointer}.spin{background:#f2c56b}.close{background:#35435f;color:white}
+#result{min-height:22px;color:#ffdc8b;font-weight:bold;font-size:13px}
+@media(max-width:430px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.art{height:95px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="logo">FREEWIN88</div><div class="tag">ARCADE & MINI GAMES</div></div><div class="demo">● DEMO GRATIS • KREDIT VIRTUAL</div></div></header>
+<main>
+<section class="hero"><h1>Temukan Game Favoritmu</h1><p>Pilih mini game dan mainkan langsung di browser. Semua permainan di halaman ini hanya simulasi hiburan dengan kredit virtual.</p></section>
+<div class="notice"><b>Mode permainan gratis:</b> tidak ada deposit, taruhan uang asli, hadiah uang, atau penarikan. Nama dan desain game di halaman ini bersifat orisinal, bukan game resmi dari provider pihak ketiga.</div>
+<div class="tools"><input id="search" placeholder="Cari permainan..." aria-label="Cari permainan"></div>
+<div class="filters" id="filters">
+<button class="active" data-cat="Semua">Semua</button><button data-cat="Slot Demo">Slot Demo</button><button data-cat="Mahjong">Mahjong</button><button data-cat="Arcade">Arcade</button><button data-cat="Puzzle">Puzzle</button>
+</div>
+<div class="sectionhead"><h2>Semua Permainan</h2><span class="count" id="count"></span></div>
+<div class="grid" id="grid"></div>
+</main>
+<footer>FREEWIN88 Arcade Demo • Kredit virtual tidak memiliki nilai uang.</footer>
+<div class="modal" id="modal"><div class="box">
+<h2 id="gameTitle">Slot Demo</h2><p>Simulasi gratis • 3 gulungan • Kredit virtual</p>
+<div class="reels"><div class="reel" id="a">🍒</div><div class="reel" id="b">⭐</div><div class="reel" id="c">💎</div></div>
+<p>Kredit demo: <b id="credit">1000</b> • Biaya putar: 10</p><div id="result">Tekan Putar untuk mencoba.</div>
+<div class="actions"><button class="spin" id="spin">PUTAR</button><button class="close" id="close">Tutup</button></div>
+</div></div>
+<script>
+const games=[
+["Mahjong Tiles","Mahjong","🀄"],["Fortune Garden","Slot Demo","🐯"],["Sweet Fruits","Slot Demo","🍓"],["Golden 777","Slot Demo","7️⃣"],
+["Jade Dragon","Mahjong","🐉"],["Lucky Lanterns","Slot Demo","🏮"],["Fruit Festival","Slot Demo","🍉"],["Star Gems","Slot Demo","💎"],
+["Dice Dash","Arcade","🎲"],["Number Rush","Arcade","🔢"],["Tile Match","Puzzle","🧩"],["Lucky Wheel","Arcade","🎡"]
+];
+let category="Semua",credits=1000,busy=false;
+const grid=document.getElementById("grid"),search=document.getElementById("search"),count=document.getElementById("count");
+function render(){
+ const q=search.value.toLowerCase();
+ const list=games.filter(g=>(category==="Semua"||g[1]===category)&&g[0].toLowerCase().includes(q));
+ grid.innerHTML=list.map(g=>`<article class="card"><div class="art">${g[2]}</div><div class="cardbody"><h3>${g[0]}</h3><div class="provider">${g[1]} • Demo</div><button class="play" data-game="${g[0]}">MAIN DEMO</button></div></article>`).join("");
+ count.textContent=list.length+" game";
+ grid.querySelectorAll(".play").forEach(b=>b.addEventListener("click",()=>openGame(b.dataset.game)));
+}
+document.getElementById("filters").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.cat;document.querySelectorAll(".filters button").forEach(x=>x.classList.toggle("active",x===b));render()}));
+search.addEventListener("input",render);
+const modal=document.getElementById("modal"),result=document.getElementById("result");
+function openGame(name){document.getElementById("gameTitle").textContent=name;modal.classList.add("show");result.textContent="Tekan Putar untuk mencoba."}
+document.getElementById("close").onclick=()=>{if(!busy)modal.classList.remove("show")};
+document.getElementById("spin").onclick=()=>{
+ if(busy)return;if(credits<10){result.textContent="Kredit demo habis. Muat ulang halaman untuk reset.";return}
+ busy=true;credits-=10;document.getElementById("credit").textContent=credits;
+ const els=["a","b","c"].map(id=>document.getElementById(id)),symbols=["🍒","🍋","🍉","⭐","💎","7️⃣","🀄"];
+ let n=0;document.getElementById("spin").disabled=true;result.textContent="Berputar...";
+ const timer=setInterval(()=>{els.forEach(e=>e.textContent=symbols[Math.floor(Math.random()*symbols.length)]);if(++n===14){
+ clearInterval(timer);const r=els.map(e=>e.textContent);const freq={};r.forEach(s=>freq[s]=(freq[s]||0)+1);const max=Math.max(...Object.values(freq));
+ if(max===3){credits+=100;result.textContent="Tiga simbol sama! +100 kredit demo."}
+ else if(max===2){credits+=20;result.textContent="Dua simbol sama! +20 kredit demo."}
+ else result.textContent="Belum cocok. Coba lagi!";
+ document.getElementById("credit").textContent=credits;busy=false;document.getElementById("spin").disabled=false;
+ }},85);
+};
+render();
+</script>
+</body></html>
